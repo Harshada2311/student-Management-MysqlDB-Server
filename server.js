@@ -1,6 +1,6 @@
 const express = require('express');
 const cors = require('cors');
-const mongoose = require('mongoose');
+// const mongoose = require('mongoose');
 const studentRoute = require('./Routes/studentRoutes');
 const authRoutes = require('./Routes/authRoutes');
 
@@ -21,12 +21,12 @@ app.use('/api/students', studentRoute);
 app.use('/api/auth', authRoutes);
 
 // MongoDB Connection
-mongoose.connect("mongodb://localhost:27017/", {
-  useNewUrlParser: true,
-  useUnifiedTopology: true,
-})
-.then(() => console.log("MongoDB Connected"))
-.catch(err => console.error("MongoDB Connection Error:", err));
+// mongoose.connect("mongodb://localhost:27017/", {
+//   useNewUrlParser: true,
+//   useUnifiedTopology: true,
+// })
+// .then(() => console.log("MongoDB Connected"))
+// .catch(err => console.error("MongoDB Connection Error:", err));
 
 // Server
 app.listen(port, () => console.log(`Server running on port ${port}`));
